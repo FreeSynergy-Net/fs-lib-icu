@@ -1,11 +1,8 @@
 //! Every call of the port answers for every shipped language.
 
 use fs_icu::IcuFormats;
-use fs_kernel_types::shows::{Formats, NeutralFormats, ShowLength};
+use fs_kernel_types::shows::{Formats, NeutralFormats, ShowLength, shipped_languages};
 use fs_kernel_types::{BasicValue, Date, Language, LocalDateTime, Time};
-
-/// The one list the adapter itself reads.
-const SHIPPED: &str = include_str!("../data/languages.txt");
 
 fn every_call(
     formats: &dyn Formats,
@@ -65,15 +62,15 @@ fn a_region_of_a_shipped_language_is_known() {
 fn a_short_time_has_no_seconds() {
     let time = Time::new(15, 4, 5, 0).expect("a time");
     let at = LocalDateTime::parse("2026-12-16T15:04:05").expect("a local date-time");
-    for tag in SHIPPED.lines() {
-        let lang = Language::parse(tag).expect("a language tag");
+    for lang in shipped_languages() {
+        let tag = lang.canonical();
         let short = [
-            IcuFormats.time(&time, ShowLength::Short, &lang),
-            IcuFormats.local_date_time(&at, ShowLength::Short, &lang),
+            IcuFormats.time(&time, ShowLength::Short, lang),
+            IcuFormats.local_date_time(&at, ShowLength::Short, lang),
         ];
         let full = [
-            IcuFormats.time(&time, ShowLength::Long, &lang),
-            IcuFormats.local_date_time(&at, ShowLength::Long, &lang),
+            IcuFormats.time(&time, ShowLength::Long, lang),
+            IcuFormats.local_date_time(&at, ShowLength::Long, lang),
         ];
         for (s, l) in short.iter().zip(&full) {
             // Seconds "05" after a separator, in Latin or Arabic digits.
@@ -90,11 +87,11 @@ fn every_call_answers_in_every_shipped_language() {
     let day = Date::parse("2026-12-16").expect("a date");
     let time = Time::new(15, 4, 5, 0).expect("a time");
     let at = LocalDateTime::parse("2026-12-16T15:04:05").expect("a local date-time");
-    for tag in SHIPPED.lines() {
-        let lang = Language::parse(tag).expect("a language tag");
+    for lang in shipped_languages() {
+        let tag = lang.canonical();
         for length in [ShowLength::Short, ShowLength::Long] {
-            let shown = every_call(&IcuFormats, day, time, at, length, &lang);
-            let neutral = every_call(&NeutralFormats, day, time, at, length, &lang);
+            let shown = every_call(&IcuFormats, day, time, at, length, lang);
+            let neutral = every_call(&NeutralFormats, day, time, at, length, lang);
             for (call, (text, fallback)) in shown.iter().zip(&neutral).enumerate() {
                 assert!(!text.is_empty(), "{tag} {length:?}");
                 // A time of a 24-hour language is rightly the neutral "15:04:05" (call 1).
@@ -104,7 +101,7 @@ fn every_call_answers_in_every_shipped_language() {
             }
         }
         assert!(matches!(
-            IcuFormats.decimal_separator(&lang).mark(),
+            IcuFormats.decimal_separator(lang).mark(),
             '.' | ',' | '\u{66b}'
         ));
     }
