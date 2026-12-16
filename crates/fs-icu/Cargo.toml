@@ -10,9 +10,9 @@ publish = ["freesynergy"]
 
 [dependencies]
 # The port `Formats` and the typed values; until the Shows slice is released this is the reviewed-later branch (local development only, see CHECKLIST).
-fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "a514a297b369e6803aea7f3eb98bb222e6d8f742" }
+fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "4751b6db402fda7c89d07c7c2f8c8c73c5337630" }
 # The foreign crate stays behind this crate: no type of theirs is in a public signature.
 icu = "2"
 
 [dev-dependencies]
-fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "a514a297b369e6803aea7f3eb98bb222e6d8f742", features = ["conformance"] }
+fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "4751b6db402fda7c89d07c7c2f8c8c73c5337630", features = ["conformance"] }

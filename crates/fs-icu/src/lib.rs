@@ -21,7 +21,7 @@ fn locale(language: &Language) -> Option<Locale> {
     Locale::try_from_str(&language.canonical()).ok()
 }
 
-fn iso_date(date: &Date) -> Option<icu::calendar::Date<Iso>> {
+fn iso_date(date: Date) -> Option<icu::calendar::Date<Iso>> {
     icu::calendar::Date::try_new_iso(date.year(), date.month(), date.day()).ok()
 }
 
@@ -31,7 +31,7 @@ fn clock(hour: u8, minute: u8, second: u8, nano: u32) -> Option<icu::time::Time>
 
 impl Formats for IcuFormats {
     fn date(&self, date: &Date, length: ShowLength, language: &Language) -> DisplayText {
-        let shown = locale(language).zip(iso_date(date)).and_then(|(loc, d)| {
+        let shown = locale(language).zip(iso_date(*date)).and_then(|(loc, d)| {
             let set = match length {
                 ShowLength::Short => YMD::short(),
                 ShowLength::Long => YMD::long(),
@@ -71,7 +71,7 @@ impl Formats for IcuFormats {
         language: &Language,
     ) -> DisplayText {
         let shown = locale(language)
-            .zip(iso_date(&at.date()))
+            .zip(iso_date(at.date()))
             .zip(clock(at.hour(), at.minute(), at.second(), 0))
             .and_then(|((loc, date), time)| {
                 let set = match length {
@@ -88,7 +88,7 @@ impl Formats for IcuFormats {
     }
 
     fn month_name(&self, date: &Date, length: ShowLength, language: &Language) -> DisplayText {
-        let shown = locale(language).zip(iso_date(date)).and_then(|(loc, d)| {
+        let shown = locale(language).zip(iso_date(*date)).and_then(|(loc, d)| {
             let set = match length {
                 ShowLength::Short => M::medium(),
                 ShowLength::Long => M::long(),
@@ -103,7 +103,7 @@ impl Formats for IcuFormats {
     }
 
     fn weekday_name(&self, date: &Date, length: ShowLength, language: &Language) -> DisplayText {
-        let shown = locale(language).zip(iso_date(date)).and_then(|(loc, d)| {
+        let shown = locale(language).zip(iso_date(*date)).and_then(|(loc, d)| {
             let set = match length {
                 ShowLength::Short => E::short(),
                 ShowLength::Long => E::long(),
@@ -119,7 +119,11 @@ impl Formats for IcuFormats {
 
     fn decimal_separator(&self, language: &Language) -> DecimalSeparator {
         let mark = locale(language).and_then(|loc| {
-            let f = icu::decimal::DecimalFormatter::try_new(loc.into(), Default::default()).ok()?;
+            let f = icu::decimal::DecimalFormatter::try_new(
+                loc.into(),
+                icu::decimal::options::DecimalFormatterOptions::default(),
+            )
+            .ok()?;
             let one_and_a_half = icu::decimal::input::Decimal::try_from_str("1.5").ok()?;
             let text = f.format(&one_and_a_half).to_string();
             let mut chars = text.chars();
