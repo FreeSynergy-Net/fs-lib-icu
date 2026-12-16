@@ -1,0 +1,18 @@
+[package]
+name = "fs-icu"
+description = "The standard kind behind the Formats port of fs-types: dates, times, month and weekday names, decimal separator and plural classes from the CLDR data, through ICU4X"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The port `Formats` and the typed values; until the Shows slice is released this is the reviewed-later branch (local development only, see CHECKLIST).
+fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "a514a297b369e6803aea7f3eb98bb222e6d8f742" }
+# The foreign crate stays behind this crate: no type of theirs is in a public signature.
+icu = "2"
+
+[dev-dependencies]
+fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "a514a297b369e6803aea7f3eb98bb222e6d8f742", features = ["conformance"] }
