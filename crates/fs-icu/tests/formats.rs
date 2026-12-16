@@ -1,4 +1,4 @@
-//! What `IcuFormats` answers for a few languages, and the kit of fs-types through a `Shows` value.
+//! What `IcuFormats` answers for a few languages, and one `Shows` value through the adapter.
 
 use std::sync::Arc;
 

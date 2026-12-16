@@ -5,6 +5,7 @@
 //! [`NeutralFormats`] (the port's defaults), never a guess.
 
 mod formats;
+mod shipped;
 
 /// Pattern: Adapter – the locale rules of the CLDR through ICU4X.
 #[derive(Clone, Copy, Debug, Default)]

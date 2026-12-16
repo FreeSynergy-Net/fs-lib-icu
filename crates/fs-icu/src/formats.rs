@@ -3,17 +3,14 @@
 use fs_kernel_types::shows::{
     DecimalSeparator, DisplayText, Formats, NeutralFormats, PluralCategory, ShowLength,
 };
-use fs_kernel_types::{BasicValue, Date, DateTime, Duration, Language, LocalDateTime, Time};
+use fs_kernel_types::{Date, DateTime, Duration, Language, LocalDateTime, Time};
 use icu::calendar::Iso;
 use icu::datetime::DateTimeFormatter;
 use icu::datetime::fieldsets::{E, M, T, YMD, YMDT};
-use icu::locale::Locale;
+use icu::datetime::options::TimePrecision;
 
 use crate::IcuFormats;
-
-fn locale(language: &Language) -> Option<Locale> {
-    Locale::try_from_str(&language.canonical()).ok()
-}
+use crate::shipped::locale;
 
 fn iso_date(date: Date) -> Option<icu::calendar::Date<Iso>> {
     icu::calendar::Date::try_new_iso(date.year(), date.month(), date.day()).ok()
@@ -49,7 +46,7 @@ impl Formats for IcuFormats {
             ))
             .and_then(|(loc, t)| {
                 let set = match length {
-                    ShowLength::Short => T::short(),
+                    ShowLength::Short => T::hm(),
                     ShowLength::Long => T::medium(),
                 };
                 let f = DateTimeFormatter::try_new(loc.into(), set).ok()?;
@@ -72,7 +69,7 @@ impl Formats for IcuFormats {
             .zip(clock(at.hour(), at.minute(), at.second(), 0))
             .and_then(|((loc, date), time)| {
                 let set = match length {
-                    ShowLength::Short => YMDT::short(),
+                    ShowLength::Short => YMDT::short().with_time_precision(TimePrecision::Minute),
                     ShowLength::Long => YMDT::long(),
                 };
                 let f = DateTimeFormatter::try_new(loc.into(), set).ok()?;

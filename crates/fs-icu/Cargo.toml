@@ -13,6 +13,3 @@ publish = ["freesynergy"]
 fs-kernel-types = { version = "0.1.16", registry = "freesynergy" }
 # The foreign crate stays behind this crate: no type of theirs is in a public signature.
 icu = "2"
-
-[dev-dependencies]
-fs-kernel-types = { version = "0.1.16", registry = "freesynergy", features = ["conformance"] }
