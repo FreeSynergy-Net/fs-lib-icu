@@ -150,7 +150,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-types"
 version = "0.1.16"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=4751b6db402fda7c89d07c7c2f8c8c73c5337630#4751b6db402fda7c89d07c7c2f8c8c73c5337630"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "6aaf7886b3da623413c6928c63c96863c2068ec2e3703be82dc3d247c9ba1213"
 dependencies = [
  "capnp",
  "chrono",
