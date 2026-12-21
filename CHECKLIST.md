@@ -11,3 +11,11 @@ What is left to complete this repo.
 - [ ] The reader's overrides (12/24 h, first weekday, date order) from the settings profile `look.format`: through the `ShowHow` once C3 says how they arrive.
 - [x] (2026-12-16) fs-kernel-types dependency is the served 0.1.16 (registry), no git rev.
 - [ ] A formatter is built on every call: cache per language and length before a table uses the adapter.
+- [ ] 21.12. Cache formatters per language and length · A formatter is built on every call; cache per language and length before a table uses the adapter
+- [ ] 21.12. Calendar crate on Windows and size not checked · The calendar crate's Windows build and compiled data size are not tested; transitive licences not checked
+- [ ] 21.12. Compiled data for shipped languages only · The ICU4X library brings data for all locales; build baked data only for the shipped languages, gated like the shows data file; the known-language check must compare the script too
+- [ ] 21.12. Drop languages data file · the ICU library must drop its data/languages.txt file; a note about the Chinese Traditional locale for the baked-data card
+- [ ] 21.12. ICU library · landed (7020db9, then 50a458b2); open: baked-in data including the script for the Chinese traditional variant, date and duration after types 0.1.17, cache card, library release, nit in the cargo file comment
+- [ ] 21.12. Instant with offset and duration formatting · The date-time and duration formatting still answer the port's default; add them (duration needs unit words)
+- [ ] 21.12. Locale date display through the message format · Display of dates by locale through the message format date function, toward the ICU4X provider with lean data (a blob per language as data package, provider from outside, fallback compact raw display), not own patterns; a check file (lean ICU check) is running. (started)
+- [ ] 21.12. Release as a CI-built library package · Not a package yet; no tag
