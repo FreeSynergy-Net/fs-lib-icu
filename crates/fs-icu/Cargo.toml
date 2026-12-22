@@ -10,6 +10,6 @@ publish = ["freesynergy"]
 
 [dependencies]
 # The port `Formats` and the typed values; the served 0.1.16 (Shows, ShowHow, Formats, Presentation).
-fs-kernel-types = { version = "0.1.17", registry = "freesynergy" }
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
 # The foreign crate stays behind this crate: no type of theirs is in a public signature.
 icu = "2"
